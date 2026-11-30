@@ -59,7 +59,7 @@
       "bundleIdentifier": "com.linkpass888.airbeep",
       "developerName": "LinkPass",
       "subtitle": "静音通话录音提示音",
-      "localizedDescription": "先备份原始提示音，再把通话录音的开始与结束提示音替换为等长静音，随时可从备份恢复原音。支持 iOS 18.0 以上。",
+      "localizedDescription": "先备份原始提示音，再把通话录音的开始与结束提示音替换为等长静音，随时可从备份恢复原音。支持iOS 18.0 – 27.2B2。",
       "iconURL": "https://linkpass888.github.io/Sideload/assets/apps/airbeep.png",
       "tintColor": "#FF9F43",
       "category": "utilities",
