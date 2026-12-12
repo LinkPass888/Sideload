@@ -121,6 +121,14 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "3.0.1",
+          "date": "2026-12-12T08:34:00Z",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.1/airbeep-v3.0.1-unsigned.ipa",
+          "size": 2780273,
+          "sha256": "072c0937d8c01901b1425d80037bd36f6d751e1310f37e48321e29b71884dc81",
+          "localizedDescription": "## [3.0.1] - 2026-12-12\n\n### English / Fixed\n- The app signature now declares the `com.apple.developer.siri` entitlement.\n  Without it the system interrupted the connection AirBeep needs\n  (NSCocoaErrorDomain 4097) and every tone operation failed. Sign with a\n  certificate that carries this entitlement, using Esign or a similar\n  sideloading tool.\n\n---\n\n### 中文 / 修复\n- 应用签名现已声明 `com.apple.developer.siri` 权限。此前缺少该权限时，\n  系统会掐断 AirBeep 需要的连接（NSCocoaErrorDomain 4097），所有提示音\n  操作都会失败。请使用带该权限的证书，并用 Esign 或同类侧载工具签名安装。"
+        },
+        {
           "version": "3.0.0",
           "date": "2026-12-12T07:47:21Z",
           "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.0/airbeep-v3.0.0-unsigned.ipa",
