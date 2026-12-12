@@ -80,13 +80,18 @@ for (const app of source.apps) {
     continue;
   }
 
+  // A same-version entry's minOSVersion wins over the head entry's, so a
+  // manually corrected value survives re-syncs (e.g. after a withdrawn
+  // release is re-published while an older version still heads the list).
+  const sameVersion = app.versions?.find((entry) => entry.version === version);
+
   const nextVersion = {
     version,
     date: release.published_at ?? release.created_at,
     downloadURL: ipa.browser_download_url,
     size: ipa.size,
     ...(digest ? { sha256: digest } : {}),
-    minOSVersion: current?.minOSVersion,
+    minOSVersion: sameVersion?.minOSVersion ?? current?.minOSVersion,
     localizedDescription,
   };
 
