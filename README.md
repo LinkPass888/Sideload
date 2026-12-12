@@ -38,29 +38,26 @@ Pages 直接从 `main` 分支根目录发布。
 
 | 路径 | 延迟 | 状态 |
 | --- | --- | --- |
-| Kazumi-Swift / CarCanvas 发布后 dispatch | 约 1 分钟 | 已接入，待配 `SIDELOAD_TOKEN` |
-| AirBeep 发布后 dispatch | — | 不可用，见下 |
+| Kazumi-Swift / CarCanvas / AirBeep 发布后 dispatch | 约 1 分钟 | 已接入 |
 | 定时轮询 | 最长 12 小时 | 一直生效，是主要兜底 |
 
 同步 workflow 本身监听 `repository_dispatch`（`upstream-release`），
 上游发布 job 末尾调用一次即可。那段 yaml 已经加在
-`Kazumi-Swift/.github/workflows/release.yaml` 和
-`CarCanvas/.github/workflows/build-ipa.yml` 的 release job 末尾。
+`Kazumi-Swift/.github/workflows/release.yaml`、
+`CarCanvas/.github/workflows/build-ipa.yml` 和
+`AirBeep/.github/workflows/release-unsigned.yml` 的 release job 末尾。
+三处都是 best effort（`continue-on-error: true`），dispatch 失败不影响已发布的版本，只是退回轮询。
 
-**AirBeep 无法接入**：`LinkPass888/AirBeep` 是 `frs0n/placard` 的 fork 且已归档（archived），
-归档仓库的 workflow 不能修改。所以 AirBeep 只能靠定时轮询，最长 12 小时。
-如果以后要接，得先取消归档，或者在本仓库里改用「观察 AirBeep release 时间」的方式主动拉取。
+### Token
 
-### 待配置
-
-`SIDELOAD_TOKEN` 需同时存在于 Kazumi-Swift 和 CarCanvas 两个仓库的
-Settings → Secrets and variables → Actions 里。同一个 fine-grained PAT：
+`SIDELOAD_TOKEN` 已存在于 Kazumi-Swift、CarCanvas、AirBeep 三个仓库的
+Settings → Secrets and variables → Actions 里。三个仓库用的是同一个 fine-grained PAT：
 
 - Repository access：只勾 `LinkPass888/Sideload`
 - Permissions：`Contents: Read and write`，其余 No access
 
 三个仓库内置的 `GITHUB_TOKEN` **不能跨仓库使用**，所以必须用 PAT。
-这一步是 best effort（`continue-on-error: true`），没配也不影响发布，只是退回轮询。
+PAT 过期或被撤销后，三个仓库的 dispatch 会一起失效，需要重新生成并更新这三处。
 
 ## 本地预览
 
