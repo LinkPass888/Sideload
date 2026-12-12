@@ -48,17 +48,6 @@ Pages 直接从 `main` 分支根目录发布。
 `AirBeep/.github/workflows/release-unsigned.yml` 的 release job 末尾。
 三处都是 best effort（`continue-on-error: true`），dispatch 失败不影响已发布的版本，只是退回轮询。
 
-### Token
-
-`SIDELOAD_TOKEN` 已存在于 Kazumi-Swift、CarCanvas、AirBeep 三个仓库的
-Settings → Secrets and variables → Actions 里。三个仓库用的是同一个 fine-grained PAT：
-
-- Repository access：只勾 `LinkPass888/Sideload`
-- Permissions：`Contents: Read and write`，其余 No access
-
-三个仓库内置的 `GITHUB_TOKEN` **不能跨仓库使用**，所以必须用 PAT。
-PAT 过期或被撤销后，三个仓库的 dispatch 会一起失效，需要重新生成并更新这三处。
-
 ## 本地预览
 
 ```bash
