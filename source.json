@@ -121,6 +121,14 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "3.0.3",
+          "date": "2026-12-12T10:41:59Z",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.3/airbeep-v3.0.3-unsigned.ipa",
+          "size": 5274656,
+          "sha256": "08a9add90bf6d10abf3a9ccff26946e2c6a4bde00e8c11f2614808b20f5668ba",
+          "localizedDescription": "## [3.0.3] - 2026-12-12\n\n### English / Added\n- **Dark app icon.** The icon now follows the system appearance, with a\n  redesigned glyph.\n- Open-source acknowledgements now include WCLab.\n\n### English / Improved\n- **No Siri entitlement needed, any certificate works, including\n  self-signed.** Connection attempts are retried with the known combinations\n  before reporting failure.\n\n---\n\n### 中文 / 新增\n- **深色图标。** 图标跟随系统外观，并重新设计了图形。\n- 开源项目致谢新增 WCLab。\n\n### 中文 / 优化\n- **不再需要 Siri 权限，不挑证书，自签也能用。** 连接失败时先按已知\n  组合自动重试，仍失败才报错。"
+        },
+        {
           "version": "3.0.2",
           "date": "2026-12-12T09:08:28Z",
           "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.2/airbeep-v3.0.2-unsigned.ipa",
