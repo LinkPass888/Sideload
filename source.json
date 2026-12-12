@@ -121,6 +121,14 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "3.0.0",
+          "date": "2026-12-12T07:47:21Z",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.0/airbeep-v3.0.0-unsigned.ipa",
+          "size": 2780073,
+          "sha256": "2196cce485c469750ddbbf483de878403300f580a92a07d02a22cac6c3437561",
+          "localizedDescription": "**Full Changelog**: https://github.com/LinkPass888/AirBeep/commits/v3.0.0"
+        },
+        {
           "version": "2.5.2",
           "date": "2026-10-19T11:35:11Z",
           "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v2.5.2/airbeep-v2.5.2-unsigned.ipa",
