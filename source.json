@@ -121,6 +121,14 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "3.0.2",
+          "date": "2026-12-12T09:08:28Z",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.2/airbeep-v3.0.2-unsigned.ipa",
+          "size": 2791863,
+          "sha256": "cae749f8f80a3aa4f52781c9e259dcbd7c7aad95cfbdfeb26427f449e4f8bd3b",
+          "localizedDescription": "## [3.0.2] - 2026-12-12\n\n### English / Added\n- **Log browser.** The About page now opens the runtime log in the app:\n  error lines are highlighted, with an errors-only filter, refresh, and\n  export. When something fails, the log shows whether it is the signature,\n  the system, or AirBeep.\n- When the system connection fails, the log and the error message now report\n  the running signature, including whether the Siri entitlement is present.\n\n---\n\n### 中文 / 新增\n- **日志浏览。** 关于页可在应用内查看运行日志：错误行标红，可只看错误、\n  刷新和导出。出错时看日志即可判断是签名、系统还是 AirBeep 的问题。\n- 系统连接失败时，日志和错误提示会报告当前签名信息，包括 Siri 权限\n  是否存在。"
+        },
+        {
           "version": "3.0.1",
           "date": "2026-12-12T08:34:00Z",
           "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.1/airbeep-v3.0.1-unsigned.ipa",
