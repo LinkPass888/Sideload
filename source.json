@@ -96,7 +96,7 @@
       "bundleIdentifier": "com.carcanvas.wq",
       "developerName": "LinkPass",
       "subtitle": "自定义 CarPlay 壁纸",
-      "localizedDescription": "用自己的照片替换 CarPlay 壁纸，支持原始缓存备份与恢复。需要 iOS 16.0–27.3 RC，之后的版本不拦截，签名时须保留 App Group（SideStore、AltStore、Impactor 均可）。",
+      "localizedDescription": "用自己的照片替换 CarPlay 壁纸，支持原始缓存备份与恢复。需要 iOS 16.0–27.3 RC，之后的版本不拦截。",
       "iconURL": "https://linkpass888.github.io/Sideload/assets/apps/carcanvas.png",
       "tintColor": "#5B8DEF",
       "category": "utilities",
