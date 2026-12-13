@@ -135,7 +135,7 @@
       "bundleIdentifier": "com.linkpass888.airbeep",
       "developerName": "LinkPass",
       "subtitle": "静音通话录音提示音",
-      "localizedDescription": "先备份原始提示音，再把通话录音的开始与结束提示音替换为等长静音，随时可从备份恢复原音。支持 iOS/iPadOS 18.1–27.3 RC，之后的版本未经测试，但不拦截。",
+      "localizedDescription": "先备份原始提示音，再把通话录音的开始与结束提示音替换为等长静音，随时可从备份恢复原音。支持 iOS/iPadOS 26.0–27.3 RC，之后的版本未经测试，但不拦截。",
       "iconURL": "https://linkpass888.github.io/Sideload/assets/apps/airbeep.png",
       "tintColor": "#FF9F43",
       "category": "utilities",
@@ -146,7 +146,7 @@
           "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.5/airbeep-v3.0.5-unsigned.ipa",
           "size": 260357,
           "sha256": "12e03b3fe44eff7a5daff4d4bea4e460a27714284c6b4c92a80ea5a57ba7c036",
-          "minOSVersion": "18.1",
+          "minOSVersion": "26.0",
           "localizedDescription": "## [3.0.5] - 2026-12-13\n\n### English / Improved\n- **iCloud Drive hint.** If detection fails because the carrier bookmark\n  cannot be built, the home screen now suggests opening the Files app and\n  creating any folder or file in iCloud Drive, then trying again. A standing\n  note also reminds you to make sure iCloud Drive is turned on for the\n  system Files app.\n\n---\n\n### 中文 / 优化\n- **iCloud 云盘提示。** 因 carrier bookmark 无法建立导致检测失败时，首页\n  会提示打开「文件」App，在 iCloud 云盘里随便新建一个文件夹或文件后\n  再试；下方注释常驻提醒：请确保系统「文件」App 的 iCloud 云盘处于\n  开启状态。"
         },
         {
