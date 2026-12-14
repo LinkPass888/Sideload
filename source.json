@@ -141,6 +141,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "3.0.6",
+          "date": "2026-12-14T01:34:10Z",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.6/airbeep-v3.0.6-unsigned.ipa",
+          "size": 255855,
+          "sha256": "0bcdc6d6ebe15fb2efe2ed18eec284143ea03966c85b23b6d5bf91d00ce2c07e",
+          "minOSVersion": "26.0",
+          "localizedDescription": "## [3.0.6] - 2026-12-14\n\n### English / Changed\n- **System requirement raised to iOS/iPadOS 26.0.** Supported range is now\n  iOS/iPadOS 26.0–27.3 RC; later versions are untested but not blocked.\n  Versions below 26.0 cannot install or run the app.\n\n---\n\n### 中文 / 变更\n- **系统要求提高到 iOS/iPadOS 26.0。** 支持范围改为\n  iOS/iPadOS 26.0–27.3 RC，之后的版本未经测试但不拦截。\n  低于 26.0 的版本无法安装或运行。"
+        },
+        {
           "version": "3.0.5",
           "date": "2026-12-12T16:10:52Z",
           "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.5/airbeep-v3.0.5-unsigned.ipa",
