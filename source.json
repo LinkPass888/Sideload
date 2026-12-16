@@ -102,6 +102,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "3.0.3",
+          "date": "2026-12-16T08:42:45Z",
+          "downloadURL": "https://github.com/LinkPass888/CarCanvas/releases/download/v3.0.3/CarCanvas-v3.0.3-unsigned.ipa",
+          "size": 871922,
+          "sha256": "08d6b76a1e1d98d53a8bed3019262e85a84cd32482b2002527f23d410c76e19f",
+          "minOSVersion": "16.0",
+          "localizedDescription": "### 简体中文\n\n#### 修复\n- **iOS 16 无法打开（#3）。** 构建目标误设为 iOS 26，导致低版本系统闪退；已改回 iOS 16.0 编译。\n\n#### 变更\n- **README 教程与已知限制更新。** 教程对齐锁定缓存、备份页与替换按钮；删掉已不存在的「最多 6 个缓存」限制。\n\n### English\n\n#### Fixed\n- **Would not open on iOS 16 (#3).** The build target was mistakenly set to iOS 26, crashing on older systems; it now builds for iOS 16.0.\n\n#### Changed\n- **README tutorial and limitations updated.** The guide now matches cache locking, the Backups tab and the Replace button; the obsolete six-wallpaper cache limit is gone.\n\n### 日本語\n\n#### 修正\n- **iOS 16 で起動しない問題（#3）。** ビルドターゲットが誤って iOS 26 になっており、旧システムでクラッシュしていました。iOS 16.0 向けビルドに戻しました。\n\n#### 変更\n- **README のチュートリアルと既知の制限を更新。** ロック、バックアップタブ、置き換えボタンに合わせ、存在しない「キャッシュ最大6枚」の制限を削除しました。"
+        },
+        {
           "version": "3.0.2",
           "date": "2026-12-14T02:27:01Z",
           "downloadURL": "https://github.com/LinkPass888/CarCanvas/releases/download/v3.0.2/CarCanvas-v3.0.2-unsigned.ipa",
