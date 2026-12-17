@@ -129,6 +129,19 @@
         <button id="copy-btn" type="button">复制</button>
       </div>
 
+      <p class="lede" style="margin-bottom:16px">
+        LiveContainer +SideStore 整合版在单独的源里。
+      </p>
+      <div class="actions">
+        <a class="btn" id="add-altstore-ss" href="#"><span class="dot"></span>整合版添加到 AltStore</a>
+        <a class="btn" id="add-sidestore-ss" href="#" style="--accent:#a05cff"><span class="dot"></span>整合版添加到 SideStore</a>
+        <a class="btn" id="add-feather-ss" href="#" style="--accent:#7f8cff"><span class="dot"></span>整合版添加到 Feather</a>
+      </div>
+      <div class="manual">
+        <code id="source-ss-url">loading…</code>
+        <button id="copy-ss-btn" type="button">复制</button>
+      </div>
+
       <h2>应用</h2>
       <div class="apps" id="apps">
         <p class="empty">加载中…</p>
@@ -136,6 +149,7 @@
 
       <footer>
         <a href="source.json">source.json</a>
+        <a href="source-ss.json">source-ss.json</a>
         <a id="gh-link" href="https://github.com/LinkPass888/Sideload">仓库</a>
         <span>所有 IPA 均为未签名包，需自备证书签名。</span>
       </footer>
@@ -152,6 +166,13 @@
         document.getElementById("add-sidestore").href = "sidestore://source?url=" + encoded;
         document.getElementById("add-feather").href = "feather://source/" + sourceURL;
 
+        const sourceSSURL = new URL("source-ss.json", base).href;
+        const encodedSS = encodeURIComponent(sourceSSURL);
+        document.getElementById("source-ss-url").textContent = sourceSSURL;
+        document.getElementById("add-altstore-ss").href = "altstore://source?url=" + encodedSS;
+        document.getElementById("add-sidestore-ss").href = "sidestore://source?url=" + encodedSS;
+        document.getElementById("add-feather-ss").href = "feather://source/" + sourceSSURL;
+
         const gh = document.getElementById("gh-link");
         fetch("source.json")
           .then((r) => r.json())
@@ -163,16 +184,20 @@
           })
           .catch(() => null);
 
-        const copy = document.getElementById("copy-btn");
-        copy.addEventListener("click", async function () {
-          try {
-            await navigator.clipboard.writeText(sourceURL);
-            copy.textContent = "已复制";
-          } catch {
-            copy.textContent = "复制失败";
-          }
-          setTimeout(() => (copy.textContent = "复制"), 1600);
-        });
+        function bindCopy(id, url) {
+          const btn = document.getElementById(id);
+          btn.addEventListener("click", async function () {
+            try {
+              await navigator.clipboard.writeText(url);
+              btn.textContent = "已复制";
+            } catch {
+              btn.textContent = "复制失败";
+            }
+            setTimeout(() => (btn.textContent = "复制"), 1600);
+          });
+        }
+        bindCopy("copy-btn", sourceURL);
+        bindCopy("copy-ss-btn", sourceSSURL);
 
         function formatSize(bytes) {
           if (!bytes) return "";
