@@ -6,10 +6,25 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = path.join(root, "source.json");
 
 // bundle identifier -> upstream repository that publishes the unsigned IPA
+// assets: IPA file names to publish as version entries, in order. Most apps
+// publish one; LiveContainer publishes a standalone and a +SideStore build
+// under the same version, told apart by downloadURL and description label.
 const repositories = {
-  "com.linkpass.kazumi": "LinkPass888/Kazumi-Swift",
-  "com.carcanvas.wq": "LinkPass888/CarCanvas",
-  "com.linkpass888.airbeep": "LinkPass888/AirBeep",
+  "com.linkpass.kazumi": { repo: "LinkPass888/Kazumi-Swift" },
+  "com.carcanvas.wq": { repo: "LinkPass888/CarCanvas" },
+  "com.linkpass888.airbeep": { repo: "LinkPass888/AirBeep" },
+  "me.ssus.placard": {
+    repo: "LinkPass888/placard",
+    // Keep the software version range, drop the exploit ranges in parens.
+    strip: [/（hotd0g[^）]*）/g, / \(hotd0g[^)]*\)/g],
+  },
+  "com.kdtLiveContainerSwiftUI": {
+    repo: "LinkPass888/LiveContainer",
+    assets: [
+      { name: "LiveContainer.ipa", label: "独立版。" },
+      { name: "LiveContainer+SideStore.ipa", label: "+SideStore 整合版。" },
+    ],
+  },
 };
 
 const headers = {
@@ -52,8 +67,9 @@ const source = JSON.parse(await readFile(sourcePath, "utf8"));
 let changed = false;
 
 for (const app of source.apps) {
-  const repository = repositories[app.bundleIdentifier];
-  if (!repository) continue;
+  const config = repositories[app.bundleIdentifier];
+  if (!config) continue;
+  const repository = config.repo;
 
   const releases = await github(`/repos/${repository}/releases?per_page=20`);
   const release = releaseWithIpa(releases);
@@ -64,45 +80,73 @@ for (const app of source.apps) {
     continue;
   }
 
-  const ipa = release.assets.find((asset) => /\.ipa$/i.test(asset.name));
   const version = versionFromTag(release.tag_name);
   const current = app.versions?.[0];
-  const digest = ipa.digest?.replace(/^sha256:/i, "");
-  const localizedDescription = localizedDescriptionFromBody(release.body);
-  const isCurrent =
-    current?.version === version &&
-    current?.downloadURL === ipa.browser_download_url &&
-    (!digest || current?.sha256 === digest) &&
-    current?.localizedDescription === localizedDescription;
-
-  if (isCurrent) {
-    console.log(`${app.name}: ${version} is already current`);
-    continue;
-  }
+  let body = localizedDescriptionFromBody(release.body);
+  for (const pattern of config.strip ?? []) body = body.replace(pattern, "");
+  const wanted = config.assets
+    ? config.assets
+        .map((spec) => ({
+          spec,
+          asset: release.assets.find((asset) => asset.name === spec.name),
+        }))
+        .filter((entry) => entry.asset)
+    : [
+        {
+          spec: {},
+          asset: release.assets.find((asset) => /\.ipa$/i.test(asset.name)),
+        },
+      ];
+  if (wanted.length === 0) continue;
 
   // A same-version entry's minOSVersion wins over the head entry's, so a
   // manually corrected value survives re-syncs (e.g. after a withdrawn
   // release is re-published while an older version still heads the list).
   const sameVersion = app.versions?.find((entry) => entry.version === version);
 
-  const nextVersion = {
-    version,
-    date: release.published_at ?? release.created_at,
-    downloadURL: ipa.browser_download_url,
-    size: ipa.size,
-    ...(digest ? { sha256: digest } : {}),
-    minOSVersion: sameVersion?.minOSVersion ?? current?.minOSVersion,
-    localizedDescription,
-  };
+  const nextVersions = wanted.map(({ spec, asset }) => {
+    const digest = asset.digest?.replace(/^sha256:/i, "");
+    const entry = {
+      version,
+      date: release.published_at ?? release.created_at,
+      downloadURL: asset.browser_download_url,
+      size: asset.size,
+      ...(digest ? { sha256: digest } : {}),
+      minOSVersion: sameVersion?.minOSVersion ?? current?.minOSVersion,
+      localizedDescription: spec.label
+        ? spec.label.replace("。", "") +
+          (body.match(/内部版本号为\s*([0-9.]+)/)
+            ? ` · 内部版本 ${body.match(/内部版本号为\s*([0-9.]+)/)[1]}`
+            : "") +
+          "。" +
+          body.replace(/提供独立版与 \+SideStore 整合版，未签名。软件内部版本号为 [0-9.]+。/, "未签名。")
+        : body,
+    };
+    if (!entry.minOSVersion) delete entry.minOSVersion;
+    return entry;
+  });
 
-  if (!nextVersion.minOSVersion) delete nextVersion.minOSVersion;
+  const isCurrent = nextVersions.every((next) =>
+    (app.versions ?? []).some(
+      (entry) =>
+        entry.version === next.version &&
+        entry.downloadURL === next.downloadURL &&
+        entry.size === next.size &&
+        (!next.sha256 || entry.sha256 === next.sha256) &&
+        entry.localizedDescription === next.localizedDescription,
+    ),
+  );
+  if (isCurrent) {
+    console.log(`${app.name}: ${version} is already current`);
+    continue;
+  }
 
+  const nextURLs = new Set(nextVersions.map((entry) => entry.downloadURL));
   app.versions = [
-    nextVersion,
+    ...nextVersions,
     ...(app.versions ?? []).filter(
       (entry) =>
-        entry.version !== nextVersion.version ||
-        entry.downloadURL !== nextVersion.downloadURL,
+        entry.version !== version || !nextURLs.has(entry.downloadURL),
     ),
   ];
 

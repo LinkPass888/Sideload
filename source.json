@@ -2,7 +2,7 @@
   "name": "LINKPASS Source",
   "identifier": "com.linkpass.source",
   "subtitle": "LinkPass 应用侧载源",
-  "description": "Kazumi、CarCanvas、AirBeep 等应用的 AltStore / SideStore / Feather 软件源。",
+  "description": "Kazumi、CarCanvas、AirBeep、Placard、LiveContainer 等应用的 AltStore / SideStore / Feather 软件源。",
   "iconURL": "https://linkpass888.github.io/Sideload/assets/source.png",
   "headerURL": "https://linkpass888.github.io/Sideload/assets/header.png",
   "sourceURL": "https://linkpass888.github.io/Sideload/source.json",
@@ -11,7 +11,9 @@
   "featuredApps": [
     "com.linkpass.kazumi",
     "com.carcanvas.wq",
-    "com.linkpass888.airbeep"
+    "com.linkpass888.airbeep",
+    "me.ssus.placard",
+    "com.kdtLiveContainerSwiftUI"
   ],
   "apps": [
     {
@@ -251,6 +253,57 @@
           "size": 5880046,
           "sha256": "c7eff1f8613535d4ac04caa40241add4c0acd59190a134d024788531ee97afe9",
           "localizedDescription": "## [2.5.2] - 2026-10-19\r\n\r\n### English / Added\r\n- **Check tone status button.** The current tone state can now be checked on\r\n  demand from the home screen. The read channel is unreliable on some iOS\r\n  releases (the AirTraffic move step never completes there), so the check\r\n  reports one of three outcomes: silenced, originals still in place, or\r\n  unverifiable on this device. It never runs automatically and never gates an\r\n  operation.\r\n\r\n### English / Changed\r\n- After silencing, the success alert no longer claims a verified result when\r\n  the read-back could not confirm it; it says the silence was written but\r\n  unverified and points at the tone status check. This covers the\r\n  [issue #6](https://github.com/LinkPass888/AirBeep/issues/6) report where the\r\n  write channel returns success on iOS 27.x while the tones never change.\r\n\r\n---\r\n\r\n### 中文 / 新增\r\n- **校验提示音状态按钮。** 可在首页按需检测当前提示音状态。部分 iOS 版本上\r\n  读取通道不可靠（AirTraffic 搬运步骤始终无法完成），因此检测结果分为三种：\r\n  已静音、原始提示音仍在、本机无法校验。该检测绝不自动运行，也不会阻断\r\n  任何操作。\r\n\r\n### 中文 / 变更\r\n- 静音后的成功弹窗在回读校验无法确认时不再直接宣称成功，改为提示\"静音\r\n  已写入、结果未经校验\"，并引导使用提示音状态校验。对应\r\n  [issue #6](https://github.com/LinkPass888/AirBeep/issues/6) 反馈的\r\n  iOS 27.x 上写入通道返回成功但提示音实际未变的问题。\r\n\r\n**Full Changelog**: https://github.com/LinkPass888/AirBeep/compare/v2.5.1...v2.5.2"
+        }
+      ]
+    },
+    {
+      "name": "Placard",
+      "bundleIdentifier": "me.ssus.placard",
+      "developerName": "LinkPass",
+      "subtitle": "锁屏壁纸导入与制作",
+      "localizedDescription": "导入 .tendies 锁屏壁纸、浏览社区壁纸库、制作视频壁纸。支持 iOS/iPadOS 18.0 – 27.3。",
+      "iconURL": "https://linkpass888.github.io/Sideload/assets/apps/placard.png",
+      "tintColor": "#AF52DE",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-17T08:21:38Z",
+          "downloadURL": "https://github.com/LinkPass888/placard/releases/download/v2.1.0/placard-v2.1.0-unsigned.ipa",
+          "size": 4168095,
+          "sha256": "645da0cf0826f9019d4834ae63eb86723d8d9d282ad3f9ae090c38c834b23583",
+          "minOSVersion": "18.0",
+          "localizedDescription": "相对上游 frs0n/placard v2.0.3 的改动：\n\n- 新增 hotd0g 漏洞后端，与 worse_query 二选一，首页齿轮进入设置切换\n- 支持导入 blobswap 的 hotd0g 令牌（粘贴或剪贴板），已覆盖路径可跳过 hotd0g 链路\n- 软件支持版本：iOS/iPadOS 18.0 – 27.3\n\n---\n\nChanges relative to upstream frs0n/placard v2.0.3:\n\n- Added the hotd0g backend alongside worse_query, switchable in Settings from the home gear\n- Import blobswap hotd0g tokens (paste or clipboard) to skip the hotd0g chain on covered paths\n- Supported versions: iOS/iPadOS 18.0 – 27.3"
+        }
+      ]
+    },
+    {
+      "name": "LiveContainer",
+      "bundleIdentifier": "com.kdtLiveContainerSwiftUI",
+      "developerName": "LinkPass",
+      "subtitle": "在容器中运行侧载应用",
+      "localizedDescription": "LiveContainer fork（内部版本 3.8.15），在容器中运行多个侧载应用。提供独立版与 +SideStore 整合版两个下载，未签名。",
+      "iconURL": "https://linkpass888.github.io/Sideload/assets/apps/livecontainer.png",
+      "tintColor": "#0A84FF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.0.2",
+          "date": "2026-12-17T01:54:36Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.2/LiveContainer.ipa",
+          "size": 3531690,
+          "sha256": "e6dd58eb6a74d9de8f14fb67820b678fba169cf6ed153f6d3eb649c11fa82465",
+          "minOSVersion": "17.5",
+          "localizedDescription": "独立版 · 内部版本 3.8.15。修复 iPad 上开启悬浮返回按钮后 guest 应用内无法点击的问题。未签名。"
+        },
+        {
+          "version": "1.0.2",
+          "date": "2026-12-17T01:54:36Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.2/LiveContainer%2BSideStore.ipa",
+          "size": 22487922,
+          "sha256": "70f92f620dcf4033e26bc780364372ed4226beeb665b4865c84997b4cd9061c7",
+          "minOSVersion": "17.5",
+          "localizedDescription": "+SideStore 整合版 · 内部版本 3.8.15。修复 iPad 上开启悬浮返回按钮后 guest 应用内无法点击的问题。未签名。"
         }
       ]
     }
