@@ -18,7 +18,7 @@ const repositories = {
     // Keep the software version range, drop the exploit ranges in parens.
     strip: [/（hotd0g[^）]*）/g, / \(hotd0g[^)]*\)/g],
   },
-  "com.kdtLiveContainerSwiftUI": {
+  "com.kdt.livecontainer": {
     repo: "LinkPass888/LiveContainer",
     assets: [
       { name: "LiveContainer.ipa", label: "独立版。" },
@@ -84,6 +84,9 @@ for (const app of source.apps) {
   const current = app.versions?.[0];
   let body = localizedDescriptionFromBody(release.body);
   for (const pattern of config.strip ?? []) body = body.replace(pattern, "");
+  // LiveContainer's IPA version is the internal one (3.8.15); the fork
+  // release tag (1.0.2) is only the marketing version AltStore displays.
+  const internal = body.match(/内部版本号为\s*([0-9.]+)/)?.[1];
   const wanted = config.assets
     ? config.assets
         .map((spec) => ({
@@ -102,17 +105,35 @@ for (const app of source.apps) {
   // A same-version entry's minOSVersion wins over the head entry's, so a
   // manually corrected value survives re-syncs (e.g. after a withdrawn
   // release is re-published while an older version still heads the list).
-  const sameVersion = app.versions?.find((entry) => entry.version === version);
+  const sameVersion = app.versions?.find((entry) => entry.version === (internal ?? version));
 
   const nextVersions = wanted.map(({ spec, asset }) => {
     const digest = asset.digest?.replace(/^sha256:/i, "");
     const entry = {
-      version,
+      version: internal ?? version,
+      ...(internal ? { marketingVersion: version } : {}),
       date: release.published_at ?? release.created_at,
       downloadURL: asset.browser_download_url,
       size: asset.size,
       ...(digest ? { sha256: digest } : {}),
       minOSVersion: sameVersion?.minOSVersion ?? current?.minOSVersion,
+      ...(spec.label
+        ? {
+            // AltStore rejects duplicate version strings; buildVersion
+            // (buildNumber for LiveContainer's parser) tells the two
+            // same-version builds apart.
+            buildVersion:
+              spec.label.replace("。", "") +
+              (body.match(/内部版本号为\s*([0-9.]+)/)
+                ? ` · 内部版本 ${body.match(/内部版本号为\s*([0-9.]+)/)[1]}`
+                : ""),
+            buildNumber:
+              spec.label.replace("。", "") +
+              (body.match(/内部版本号为\s*([0-9.]+)/)
+                ? ` · 内部版本 ${body.match(/内部版本号为\s*([0-9.]+)/)[1]}`
+                : ""),
+          }
+        : {}),
       localizedDescription: spec.label
         ? spec.label.replace("。", "") +
           (body.match(/内部版本号为\s*([0-9.]+)/)
@@ -130,10 +151,13 @@ for (const app of source.apps) {
     (app.versions ?? []).some(
       (entry) =>
         entry.version === next.version &&
+        (entry.marketingVersion ?? undefined) === next.marketingVersion &&
         entry.downloadURL === next.downloadURL &&
         entry.size === next.size &&
         (!next.sha256 || entry.sha256 === next.sha256) &&
-        entry.localizedDescription === next.localizedDescription,
+        entry.localizedDescription === next.localizedDescription &&
+        (entry.buildVersion ?? undefined) === next.buildVersion &&
+        (entry.buildNumber ?? undefined) === next.buildNumber,
     ),
   );
   if (isCurrent) {
@@ -146,7 +170,7 @@ for (const app of source.apps) {
     ...nextVersions,
     ...(app.versions ?? []).filter(
       (entry) =>
-        entry.version !== version || !nextURLs.has(entry.downloadURL),
+        entry.version !== (internal ?? version) || !nextURLs.has(entry.downloadURL),
     ),
   ];
 
