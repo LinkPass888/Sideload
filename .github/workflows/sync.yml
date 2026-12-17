@@ -15,6 +15,7 @@ on:
       - main
     paths:
       - source.json
+      - source-ss.json
       - scripts/sync-source.mjs
       - .github/workflows/sync.yml
 
@@ -42,12 +43,12 @@ jobs:
 
       - name: Commit source update
         run: |
-          if git diff --quiet -- source.json; then
+          if git diff --quiet -- source.json source-ss.json; then
             echo "No upstream release update found."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source.json
+          git add source.json source-ss.json
           git commit -m "chore: update AltSource releases"
           git push

@@ -3,12 +3,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const sourcePath = path.join(root, "source.json");
 
-// bundle identifier -> upstream repository that publishes the unsigned IPA
-// assets: IPA file names to publish as version entries, in order. Most apps
-// publish one; LiveContainer publishes a standalone and a +SideStore build
-// under the same version, told apart by downloadURL and description label.
+// bundle identifier -> upstream repository that publishes the IPA.
+// LiveContainer's standalone and +SideStore builds share bundle ID, version
+// and build number, so they cannot live in one source (AltStore rejects
+// duplicate versions and verifies build numbers against the IPA). Like
+// upstream, each build gets its own source file: source.json carries the
+// standalone build, source-ss.json the +SideStore build.
 const repositories = {
   "com.linkpass.kazumi": { repo: "LinkPass888/Kazumi-Swift" },
   "com.carcanvas.wq": { repo: "LinkPass888/CarCanvas" },
@@ -20,12 +21,17 @@ const repositories = {
   },
   "com.kdt.livecontainer": {
     repo: "LinkPass888/LiveContainer",
-    assets: [
-      { name: "LiveContainer.ipa", label: "独立版。" },
-      { name: "LiveContainer+SideStore.ipa", label: "+SideStore 整合版。" },
-    ],
+    assetsBySource: {
+      "source.json": { name: "LiveContainer.ipa", label: "独立版" },
+      "source-ss.json": {
+        name: "LiveContainer+SideStore.ipa",
+        label: "+SideStore 整合版",
+      },
+    },
   },
 };
+
+const sourceFiles = ["source.json", "source-ss.json"];
 
 const headers = {
   Accept: "application/vnd.github+json",
@@ -59,57 +65,64 @@ function versionFromTag(tag) {
 }
 
 function localizedDescriptionFromBody(body) {
-  const description = (body ?? "").replace(/<img\b[^>]*>\s*/gi, "").trim();
+  const description = (body ?? "")
+    .replace(/<img\b[^>]*>\s*/gi, "")
+    // Descriptions never mention the IPA being unsigned.
+    .replace(/，未签名/g, "")
+    .replace(/。未签名。/g, "。")
+    .replace(/未签名。/g, "")
+    .replace(/未签名/g, "")
+    .trim();
   return description || "该版本未提供描述。";
 }
 
-const source = JSON.parse(await readFile(sourcePath, "utf8"));
-let changed = false;
+let anyChanged = false;
 
-for (const app of source.apps) {
-  const config = repositories[app.bundleIdentifier];
-  if (!config) continue;
-  const repository = config.repo;
+for (const sourceFile of sourceFiles) {
+  const sourcePath = path.join(root, sourceFile);
+  const source = JSON.parse(await readFile(sourcePath, "utf8"));
+  let changed = false;
 
-  const releases = await github(`/repos/${repository}/releases?per_page=20`);
-  const release = releaseWithIpa(releases);
-  if (!release) {
-    // The releases API occasionally returns a list without the IPA; keep the
-    // published version rather than failing the whole deploy.
-    console.warn(`${app.name}: no stable IPA release found for ${repository}, keeping current entry`);
-    continue;
-  }
+  for (const app of source.apps) {
+    const config = repositories[app.bundleIdentifier];
+    if (!config) continue;
+    const repository = config.repo;
 
-  const version = versionFromTag(release.tag_name);
-  const current = app.versions?.[0];
-  let body = localizedDescriptionFromBody(release.body);
-  for (const pattern of config.strip ?? []) body = body.replace(pattern, "");
-  // LiveContainer's IPA version is the internal one (3.8.15); the fork
-  // release tag (1.0.2) is only the marketing version AltStore displays.
-  const internal = body.match(/内部版本号为\s*([0-9.]+)/)?.[1];
-  const wanted = config.assets
-    ? config.assets
-        .map((spec) => ({
-          spec,
-          asset: release.assets.find((asset) => asset.name === spec.name),
-        }))
-        .filter((entry) => entry.asset)
-    : [
-        {
-          spec: {},
-          asset: release.assets.find((asset) => /\.ipa$/i.test(asset.name)),
-        },
-      ];
-  if (wanted.length === 0) continue;
+    const releases = await github(`/repos/${repository}/releases?per_page=20`);
+    const release = releaseWithIpa(releases);
+    if (!release) {
+      // The releases API occasionally returns a list without the IPA; keep
+      // the published version rather than failing the whole deploy.
+      console.warn(
+        `${app.name}: no stable IPA release found for ${repository}, keeping current entry`,
+      );
+      continue;
+    }
 
-  // A same-version entry's minOSVersion wins over the head entry's, so a
-  // manually corrected value survives re-syncs (e.g. after a withdrawn
-  // release is re-published while an older version still heads the list).
-  const sameVersion = app.versions?.find((entry) => entry.version === (internal ?? version));
+    const version = versionFromTag(release.tag_name);
+    const current = app.versions?.[0];
+    let body = localizedDescriptionFromBody(release.body);
+    for (const pattern of config.strip ?? []) body = body.replace(pattern, "");
+    // LiveContainer's IPA version is the internal one (3.8.15); the fork
+    // release tag (1.0.2) is only the marketing version AltStore displays.
+    const internal = body.match(/内部版本号为\s*([0-9.]+)/)?.[1];
+    const spec = config.assetsBySource?.[sourceFile];
+    const asset = spec
+      ? release.assets.find((entry) => entry.name === spec.name)
+      : release.assets.find((entry) => /\.ipa$/i.test(entry.name));
+    if (!asset) continue;
 
-  const nextVersions = wanted.map(({ spec, asset }) => {
+    // A same-version entry's minOSVersion wins over the head entry's, so a
+    // manually corrected value survives re-syncs (e.g. after a withdrawn
+    // release is re-published while an older version still heads the list).
+    const sameVersion = app.versions?.find(
+      (entry) => entry.version === (internal ?? version),
+    );
     const digest = asset.digest?.replace(/^sha256:/i, "");
-    const entry = {
+    const label = spec
+      ? spec.label + (internal ? ` · 内部版本 ${internal}` : "") + "。"
+      : "";
+    const nextVersion = {
       version: internal ?? version,
       ...(internal ? { marketingVersion: version } : {}),
       date: release.published_at ?? release.created_at,
@@ -117,69 +130,50 @@ for (const app of source.apps) {
       size: asset.size,
       ...(digest ? { sha256: digest } : {}),
       minOSVersion: sameVersion?.minOSVersion ?? current?.minOSVersion,
-      ...(spec.label
-        ? {
-            // AltStore rejects duplicate version strings; buildVersion
-            // (buildNumber for LiveContainer's parser) tells the two
-            // same-version builds apart.
-            buildVersion:
-              spec.label.replace("。", "") +
-              (body.match(/内部版本号为\s*([0-9.]+)/)
-                ? ` · 内部版本 ${body.match(/内部版本号为\s*([0-9.]+)/)[1]}`
-                : ""),
-            buildNumber:
-              spec.label.replace("。", "") +
-              (body.match(/内部版本号为\s*([0-9.]+)/)
-                ? ` · 内部版本 ${body.match(/内部版本号为\s*([0-9.]+)/)[1]}`
-                : ""),
-          }
-        : {}),
-      localizedDescription: spec.label
-        ? spec.label.replace("。", "") +
-          (body.match(/内部版本号为\s*([0-9.]+)/)
-            ? ` · 内部版本 ${body.match(/内部版本号为\s*([0-9.]+)/)[1]}`
-            : "") +
-          "。" +
-          body.replace(/提供独立版与 \+SideStore 整合版，未签名。软件内部版本号为 [0-9.]+。/, "未签名。")
+      localizedDescription: spec
+        ? label +
+          body.replace(
+            /提供独立版与 \+SideStore 整合版。软件内部版本号为 [0-9.]+。/,
+            "",
+          )
         : body,
     };
-    if (!entry.minOSVersion) delete entry.minOSVersion;
-    return entry;
-  });
+    if (!nextVersion.minOSVersion) delete nextVersion.minOSVersion;
 
-  const isCurrent = nextVersions.every((next) =>
-    (app.versions ?? []).some(
+    const isCurrent = (app.versions ?? []).some(
       (entry) =>
-        entry.version === next.version &&
-        (entry.marketingVersion ?? undefined) === next.marketingVersion &&
-        entry.downloadURL === next.downloadURL &&
-        entry.size === next.size &&
-        (!next.sha256 || entry.sha256 === next.sha256) &&
-        entry.localizedDescription === next.localizedDescription &&
-        (entry.buildVersion ?? undefined) === next.buildVersion &&
-        (entry.buildNumber ?? undefined) === next.buildNumber,
-    ),
-  );
-  if (isCurrent) {
-    console.log(`${app.name}: ${version} is already current`);
-    continue;
+        entry.version === nextVersion.version &&
+        (entry.marketingVersion ?? undefined) ===
+          nextVersion.marketingVersion &&
+        entry.downloadURL === nextVersion.downloadURL &&
+        entry.size === nextVersion.size &&
+        (!nextVersion.sha256 || entry.sha256 === nextVersion.sha256) &&
+        entry.localizedDescription === nextVersion.localizedDescription,
+    );
+    if (isCurrent) {
+      console.log(`${sourceFile} ${app.name}: ${version} is already current`);
+      continue;
+    }
+
+    app.versions = [
+      nextVersion,
+      ...(app.versions ?? []).filter(
+        (entry) =>
+          entry.version !== nextVersion.version ||
+          entry.downloadURL !== nextVersion.downloadURL,
+      ),
+    ];
+
+    changed = true;
+    console.log(`${sourceFile} ${app.name}: updated to ${version}`);
   }
 
-  const nextURLs = new Set(nextVersions.map((entry) => entry.downloadURL));
-  app.versions = [
-    ...nextVersions,
-    ...(app.versions ?? []).filter(
-      (entry) =>
-        entry.version !== (internal ?? version) || !nextURLs.has(entry.downloadURL),
-    ),
-  ];
-
-  changed = true;
-  console.log(`${app.name}: updated to ${version}`);
+  if (changed) {
+    await writeFile(sourcePath, `${JSON.stringify(source, null, 2)}\n`);
+    anyChanged = true;
+  }
 }
 
-if (changed) {
-  await writeFile(sourcePath, `${JSON.stringify(source, null, 2)}\n`);
-} else {
+if (!anyChanged) {
   console.log("LinkPass Source is up to date");
 }

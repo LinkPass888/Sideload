@@ -1,0 +1,39 @@
+{
+  "name": "LINKPASS Source +SideStore",
+  "identifier": "com.linkpass.source.sidestore",
+  "subtitle": "LiveContainer +SideStore 整合版",
+  "description": "LiveContainer +SideStore 整合版的 AltStore / SideStore / Feather 软件源。",
+  "iconURL": "https://linkpass888.github.io/Sideload/assets/source.png",
+  "headerURL": "https://linkpass888.github.io/Sideload/assets/header.png",
+  "sourceURL": "https://linkpass888.github.io/Sideload/source-ss.json",
+  "website": "https://linkpass888.github.io/Sideload/",
+  "tintColor": "#5B8DEF",
+  "featuredApps": [
+    "com.kdt.livecontainer"
+  ],
+  "news": [],
+  "apps": [
+    {
+      "name": "LiveContainer + SideStore",
+      "bundleIdentifier": "com.kdt.livecontainer",
+      "developerName": "LinkPass",
+      "subtitle": "在容器中运行侧载应用（整合 SideStore）",
+      "localizedDescription": "LiveContainer fork（内部版本 3.8.15），在容器中运行多个侧载应用。+SideStore 整合版。",
+      "iconURL": "https://linkpass888.github.io/Sideload/assets/apps/livecontainer.png",
+      "tintColor": "#0A84FF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "3.8.15",
+          "date": "2026-12-17T01:54:36Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.2/LiveContainer%2BSideStore.ipa",
+          "size": 22487922,
+          "sha256": "70f92f620dcf4033e26bc780364372ed4226beeb665b4865c84997b4cd9061c7",
+          "minOSVersion": "17.5",
+          "localizedDescription": "+SideStore 整合版 · 内部版本 3.8.15。修复 iPad 上开启悬浮返回按钮后 guest 应用内无法点击的问题。",
+          "marketingVersion": "1.0.2"
+        }
+      ]
+    }
+  ]
+}
