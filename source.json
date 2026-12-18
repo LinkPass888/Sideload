@@ -312,10 +312,10 @@
       "versions": [
         {
           "version": "0.9.0",
-          "date": "2026-12-18T11:12:51Z",
+          "date": "2026-12-18T20:43:18Z",
           "downloadURL": "https://github.com/LinkPass888/Fila/releases/download/v0.9.0/Fila_0.9.0.ipa",
-          "size": 21012629,
-          "sha256": "1544656e4362bf9f016715f7ea6eca8d321aaa74954ac2ea3ce651649dba3ecf",
+          "size": 21014918,
+          "sha256": "e3fb2b6cefc7361eeb2ef83696fb224eabbea9f0970699225e81ce23f6d0ecc5",
           "minOSVersion": "18.0",
           "localizedDescription": "Fila 0.9.0 面向侧载使用。\n\n- 侧载版新增沙盒逃逸设置，三种方式可自动回退，首次启动默认进入应用数据目录。\n- 应用数据、守护进程、插件与应用组容器显示 bundle id 和应用名，搜索可按 bundle id 查找；系统软件显示真实图标，第三方软件显示通用图标。\n- 位置新增应用组、系统数据和系统组。\n- 废纸篓改到应用自己的数据目录，卸载 Fila 会连同删除废纸篓内容。\n- 发布包只提供侧载 IPA，SHA-256 校验和在 `SHA256SUMS`。\n\n---\n\nFila 0.9.0 is built for sideloading.\n\n- The sideloaded build adds sandbox escape settings with three methods and automatic fallback, and opens App Data on first launch.\n- App, daemon, plugin, and app-group containers show their bundle identifier and name, and search matches bundle identifiers. System apps show their real icons; third-party apps show the generic icon.\n- Places gain App Group, System Data, and System Group.\n- The trash now lives in the app's own data container; uninstalling Fila deletes its contents too.\n- The release ships the sideload IPA only, with SHA-256 sums in `SHA256SUMS`."
         }
