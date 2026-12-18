@@ -2,7 +2,7 @@
   "name": "LP's Source",
   "identifier": "com.linkpass.source",
   "subtitle": "LinkPass 应用侧载源",
-  "description": "Kazumi、CarCanvas、AirBeep、Placard、LiveContainer 等应用的 AltStore / SideStore / Feather 软件源。",
+  "description": "Kazumi、CarCanvas、AirBeep、Placard、LiveContainer、Fila 等应用的 AltStore / SideStore / Feather 软件源。",
   "iconURL": "https://linkpass888.github.io/Sideload/assets/source.png",
   "headerURL": "https://linkpass888.github.io/Sideload/assets/header.png",
   "sourceURL": "https://linkpass888.github.io/Sideload/source.json",
@@ -13,7 +13,8 @@
     "com.carcanvas.wq",
     "com.linkpass888.airbeep",
     "me.ssus.placard",
-    "com.kdt.livecontainer"
+    "com.kdt.livecontainer",
+    "wiki.qaq.fila"
   ],
   "apps": [
     {
@@ -296,6 +297,27 @@
           "minOSVersion": "17.5",
           "localizedDescription": "独立版 · 内部版本 3.8.15。修复 iPad 上开启悬浮返回按钮后 guest 应用内无法点击的问题。",
           "marketingVersion": "1.0.2"
+        }
+      ]
+    },
+    {
+      "name": "Fila",
+      "bundleIdentifier": "wiki.qaq.fila",
+      "developerName": "LinkPass",
+      "subtitle": "文件管理器",
+      "localizedDescription": "iOS 文件管理器。需要 iOS 18.0 或更高版本。",
+      "iconURL": "https://linkpass888.github.io/Sideload/assets/apps/fila.png",
+      "tintColor": "#32ADE6",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.9.0",
+          "date": "2026-12-18T11:12:51Z",
+          "downloadURL": "https://github.com/LinkPass888/Fila/releases/download/v0.9.0/Fila_0.9.0.ipa",
+          "size": 21012629,
+          "sha256": "1544656e4362bf9f016715f7ea6eca8d321aaa74954ac2ea3ce651649dba3ecf",
+          "minOSVersion": "18.0",
+          "localizedDescription": "Fila 0.9.0, packaged as an IPA to sideload.\n\nSHA-256 sums are in `SHA256SUMS`."
         }
       ]
     }

@@ -19,6 +19,7 @@ const repositories = {
     // Keep the software version range, drop the exploit ranges in parens.
     strip: [/（hotd0g[^）]*）/g, / \(hotd0g[^)]*\)/g],
   },
+  "wiki.qaq.fila": { repo: "LinkPass888/Fila" },
   "com.kdt.livecontainer": {
     repo: "LinkPass888/LiveContainer",
     assetsBySource: {
