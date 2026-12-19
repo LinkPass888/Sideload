@@ -283,11 +283,21 @@
       "bundleIdentifier": "com.kdt.livecontainer",
       "developerName": "LinkPass",
       "subtitle": "在容器中运行侧载应用",
-      "localizedDescription": "LiveContainer fork（内部版本 3.8.15），在容器中运行多个侧载应用。独立版，整合版在单独的源里。",
+      "localizedDescription": "LiveContainer fork（内部版本 3.8.16），在容器中运行多个侧载应用。独立版，整合版在单独的源里。",
       "iconURL": "https://linkpass888.github.io/Sideload/assets/apps/livecontainer.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "versions": [
+        {
+          "version": "3.8.16",
+          "date": "2026-12-19T02:29:18Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.3/LiveContainer.ipa",
+          "size": 3530911,
+          "sha256": "7cc0f41b436d134e9bc3cf9be611d80c526d15871280c128e86ac1a0584ada67",
+          "minOSVersion": "17.5",
+          "localizedDescription": "独立版 · 内部版本 3.8.16。同步上游修复：含多架构/旧切片的 IPA 签名失败、隐藏应用区点按误触验证。",
+          "marketingVersion": "1.0.3"
+        },
         {
           "version": "3.8.15",
           "date": "2026-12-17T01:54:36Z",
