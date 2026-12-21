@@ -28,6 +28,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "3.2.1",
+          "date": "2026-12-21T16:04:47Z",
+          "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.1/Kazumi_ios_v3.2.1_no_sign.ipa",
+          "size": 21056800,
+          "sha256": "d28307c0ad43339dfcfff815735e8f4979948b2a02e1eebb8664696f4fa75a56",
+          "minOSVersion": "26.0",
+          "localizedDescription": "### 优化\n\n- 播放内核 MPVKit 升到 1.1.1（mpv 0.42 / FFmpeg n9.1）\n- 控制层隐藏时双击快进、横拖进度、长按倍速直接生效，不用先点一下唤出控制层\n- 详情页滚动、播放缓冲、搜索与热门列表、推荐轮播等多处性能优化，减少整页重算\n- 以图搜番请求改走标准数据通道，搜索时旧请求及时取消\n- 历史记录里「清空」与「选择」互换位置，清空确认弹窗锚定清空按钮\n\n### 修复\n\n- 修复冷启动闪退：动态强调色在后台线程解析时触发隔离断言\n- 时间表触感双触发、横幅关闭按钮命中区太小\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n- 评论仍直连官方，官方域名不可达时评论加载不了"
+        },
+        {
           "version": "3.2.0",
           "date": "2026-12-16T09:38:22Z",
           "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.0/Kazumi_ios_v3.2.0_no_sign.ipa",
