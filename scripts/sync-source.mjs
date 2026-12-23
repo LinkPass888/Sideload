@@ -20,6 +20,7 @@ const repositories = {
     strip: [/（hotd0g[^）]*）/g, / \(hotd0g[^)]*\)/g],
   },
   "wiki.qaq.fila": { repo: "LinkPass888/Fila" },
+  "com.linkpass.ppsign": { repo: "LinkPass888/PPSign" },
   "com.kdt.livecontainer": {
     repo: "LinkPass888/LiveContainer",
     assetsBySource: {
