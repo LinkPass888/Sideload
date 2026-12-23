@@ -307,6 +307,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.4",
+          "date": "2026-12-23T03:20:50Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.4/LiveContainer.ipa",
+          "size": 3616280,
+          "sha256": "309aa6b29dbb7440cf36f51418966a7a5fcb04869a8f08b401e609433e250adb",
+          "minOSVersion": "17.5",
+          "localizedDescription": "独立版。- 修复证书导入、删除、刷新点了没反应，要退回上一级才弹窗的问题\n- 更新应用时进度直接显示在原图标上；下载占位图标按当前排序落位\n- 软件源新增「可更新」，按源分组和全部软件都可以看到，软件源标签带数量角标\n- GitHub 令牌改为独立设置页，附创建令牌指引\n- 新增忽略更新：可忽略此版本或此应用，在设置「已忽略更新」里管理\n- 修复冷启动后首次打开软件源卡顿、标签切换动画冻住的问题\n- 软件源应用较多时滚动卡顿优化，列表结果缓存复用\n- 设置页重新分组：外观单独一页（主屏幕背景直接展开）\n- 悬浮返回按钮改版：液态玻璃背景、闲置自动淡出，边距可调；胶囊宽度/长度可分别调整，移除水滴样式（原水滴自动改为胶囊）\n- 主页长按菜单显示应用版本号\n\n内部版本 3.8.16。"
+        },
+        {
           "version": "3.8.16",
           "date": "2026-12-19T02:29:18Z",
           "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.3/LiveContainer.ipa",
