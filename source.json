@@ -379,6 +379,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.2",
+          "date": "2026-12-23T17:52:29Z",
+          "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.2/PPSign.ipa",
+          "size": 22600841,
+          "sha256": "0cdf4ed667f23d3b3a3b28458709dd4febacef93462f1a86c99e2856ac64f697",
+          "minOSVersion": "16.0",
+          "localizedDescription": "PPSign v1.0.2\n\n- 修复 LiveContainer（含 SideStore + LiveContainer）签名时仅分配单个 App Group 的问题，现同时分配 `SideStore` 与 `AltStore` 双 App Group（#1）\n- 清理仓库中未使用的 `app-repo.json` 及旧更新工作流，精简构建触发规则\n\n⚠️ 注意：此前用 PPSign 签过独立版 LiveContainer 的用户，本次升级后覆盖重签会切换 App Group，原组中的设置和数据无法自动保留（且可能会被系统回收），重签前请先记录好现有设置，重签后重新配置。"
+        },
+        {
           "version": "1.0.1",
           "date": "2026-12-23T12:50:57Z",
           "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.1/PPSign.ipa",
