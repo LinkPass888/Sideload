@@ -308,6 +308,16 @@
       "versions": [
         {
           "version": "3.8.16",
+          "marketingVersion": "1.0.5",
+          "date": "2026-12-24T06:15:22Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.5/LiveContainer.ipa",
+          "size": 3634521,
+          "sha256": "6cec10b9e923c277081910af523ecd05efca53ebe6afdbe7478cf10e8abfa088",
+          "minOSVersion": "17.5",
+          "localizedDescription": "独立版 · 内部版本 3.8.16。- 多任务模式新增默认开启的「多任务模式不显示」开关，避免再出现悬浮返回按钮重叠\n- 多任务新增右缘底部横滑切换应用手势，同时避开原版右缘唤出 Dock 的触发带\n- 开启「隐藏折叠 Dock」并折叠后改为真正隐藏视图（不再挡住边缘触摸）\n- 新增宿主侧最大化还原按钮：仅在窗口最大化且 Dock 折叠隐藏顶栏时显示，沿用你设置的悬浮返回按钮样式与位置，支持拖拽吸附和闲置淡出\n\n内部版本号为 3.8.16。"
+        },
+        {
+          "version": "3.8.16",
           "marketingVersion": "1.0.4",
           "date": "2026-12-23T03:20:50Z",
           "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.4/LiveContainer.ipa",
@@ -378,6 +388,15 @@
       "tintColor": "#8E7CF0",
       "category": "utilities",
       "versions": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-24T14:57:50Z",
+          "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.4/PPSign-v1.0.4.ipa",
+          "size": 22802775,
+          "sha256": "7e7758088b96e90578856e39946539aeee02e156661f57eb13ee412b8a688220",
+          "minOSVersion": "16.0",
+          "localizedDescription": "- 修复 iPad 顶部标签栏重复显示「软件源」的问题，左侧栏的「软件源」分组仅在展开侧栏时显示\n- 修复应用内更新下载、导入和签名过程中「关闭」按钮置灰不可点的问题，现在可随时关闭窗口并在后台继续更新\n- 优化应用内更新下载配置，与普通链接下载保持一致，并降低下载进度刷新频率以提升下载速度和流畅度"
+        },
         {
           "version": "1.0.2",
           "date": "2026-12-23T17:52:29Z",

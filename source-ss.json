@@ -25,6 +25,16 @@
       "versions": [
         {
           "version": "3.8.16",
+          "marketingVersion": "1.0.5",
+          "date": "2026-12-24T06:15:22Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.5/LiveContainer%2BSideStore.ipa",
+          "size": 22590755,
+          "sha256": "124f9e018c4bf304767f60fe83dc69e95ff389dadb6ae10a2a5f45c425e84ffa",
+          "minOSVersion": "17.5",
+          "localizedDescription": "+SideStore 整合版 · 内部版本 3.8.16。- 多任务模式新增默认开启的「多任务模式不显示」开关，避免再出现悬浮返回按钮重叠\n- 多任务新增右缘底部横滑切换应用手势，同时避开原版右缘唤出 Dock 的触发带\n- 开启「隐藏折叠 Dock」并折叠后改为真正隐藏视图（不再挡住边缘触摸）\n- 新增宿主侧最大化还原按钮：仅在窗口最大化且 Dock 折叠隐藏顶栏时显示，沿用你设置的悬浮返回按钮样式与位置，支持拖拽吸附和闲置淡出\n\n内部版本号为 3.8.16。"
+        },
+        {
+          "version": "3.8.16",
           "marketingVersion": "1.0.4",
           "date": "2026-12-23T03:20:50Z",
           "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.4/LiveContainer%2BSideStore.ipa",
