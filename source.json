@@ -394,7 +394,7 @@
           "size": 22601723,
           "sha256": "31bdc6ad7f9f41eee9d69fbdc29326fe1d7512e3569601236a423f4c40bb8bc4",
           "minOSVersion": "16.0",
-          "localizedDescription": "**Full Changelog**: https://github.com/LinkPass888/PPSign/compare/v1.0.0...v1.0.1"
+          "localizedDescription": "- **直连安装**：导入经典配对文件后可直连本机 lockdownd 安装，无需回环 VPN（需连接 Wi-Fi，或本机开个人热点）\n- 下载的 ZIP 自动解包里面的 IPA\n- 配对文件改存 Application Support，不进备份"
         },
         {
           "version": "1.0.0",
