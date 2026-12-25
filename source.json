@@ -307,6 +307,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.6",
+          "date": "2026-12-25T02:33:50Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.6/LiveContainer.ipa",
+          "size": 3636200,
+          "sha256": "314c34b01d7d2d51640297b1c29f19d1a6af0c7c61fcd8dc94926b3886649e7d",
+          "minOSVersion": "17.5",
+          "localizedDescription": "独立版。- 修复全能签等软件源因文件大小字段为字符串导致无法添加、报“格式错误”的问题（Fixes #5）"
+        },
+        {
           "version": "3.8.16",
           "marketingVersion": "1.0.5",
           "date": "2026-12-24T06:15:22Z",
