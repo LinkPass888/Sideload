@@ -407,6 +407,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.8",
+          "date": "2026-12-26T11:58:29Z",
+          "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.8/PPSign-v1.0.8.ipa",
+          "size": 23349436,
+          "sha256": "454454b3bc7007106f5dd4bcb46629790732883f83fc18d7184b6aeff8cf0216",
+          "minOSVersion": "16.0",
+          "localizedDescription": "- **Apple ID 登录体验**：添加账号页面改回「登录」按钮，添加时直接完成验证，失败弹窗显示具体原因\n- **签名日志与超时提示**：Apple ID 签名开始就实时记录每一步进度，等待较久或遇到超时、断连时会给出更具体的原因与排查建议\n- **界面修复**：修复已侧载列表中误混入证书签名的同包名应用；修复左滑删除 Apple ID 时还没确认整行就收缩弹回的问题"
+        },
+        {
           "version": "1.0.7",
           "date": "2026-12-26T03:28:04Z",
           "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.7/PPSign-v1.0.7.ipa",
