@@ -398,6 +398,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.7",
+          "date": "2026-12-26T03:28:04Z",
+          "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.7/PPSign-v1.0.7.ipa",
+          "size": 23343945,
+          "sha256": "6be0e97eb8a9a0a7c9568d3a1a9ad9d45a491f521c0d43b3d188d3cb4f01a3af",
+          "minOSVersion": "16.0",
+          "localizedDescription": "- **Apple ID 登录修复**：修复 12 月 25 日起苹果拒收登录请求、导致无法登录或重新登录的问题\n- **配对更稳定**：配对码输错或连接中断时自动重试，不再卡死或闪退；连接加上超时与证书校验\n- **整体提速**：资源库、软件源刷新与图标加载更快，签名少走重复扫描；切后台再回来不卡，小组件不再在后台频繁刷新"
+        },
+        {
           "version": "1.0.6",
           "date": "2026-12-25T15:38:19Z",
           "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.6/PPSign-v1.0.6.ipa",
