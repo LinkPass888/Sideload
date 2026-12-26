@@ -407,6 +407,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.9",
+          "date": "2026-12-26T16:24:42Z",
+          "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.9/PPSign-v1.0.9.ipa",
+          "size": 23358495,
+          "sha256": "f0f5167773528572e3763428221371858e6339a56a60fc9140bfd82c78ceb542",
+          "minOSVersion": "16.0",
+          "localizedDescription": "- **安装与续签选路**：有 Classic 配对文件时优先走「直连 Lockdown（免 VPN）」，不再因为开着代理或回环就跳过直连；直连不通且有 RP 配对文件时自动回落到回环；两条路都走不通时，会分别说明各自卡在哪里\n- **回环状态显示**：设置里的「回环」改为实际连接设备地址来判断，用路由器或代理做的回环也能正确显示为开启\n- **连接失败自动换路**：安装时建立连接失败会自动换另一条可用的路线再试一次，不必手动重来"
+        },
+        {
           "version": "1.0.8",
           "date": "2026-12-26T11:58:29Z",
           "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.8/PPSign-v1.0.8.ipa",
