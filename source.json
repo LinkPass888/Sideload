@@ -310,7 +310,7 @@
       "bundleIdentifier": "com.kdt.livecontainer",
       "developerName": "LinkPass",
       "subtitle": "在容器中运行侧载应用",
-      "localizedDescription": "LiveContainer fork（内部版本 3.8.16），在容器中运行多个侧载应用。独立版，整合版在单独的源里。",
+      "localizedDescription": "LiveContainer fork，在容器中运行多个侧载应用。独立版，整合版在单独的源里。",
       "iconURL": "https://linkpass888.github.io/Sideload/assets/apps/livecontainer.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
