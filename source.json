@@ -407,6 +407,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.10",
+          "date": "2026-12-27T03:50:58Z",
+          "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.10/PPSign-v1.0.10.ipa",
+          "size": 23371577,
+          "sha256": "c211888f0954ecb824eee34b552d10e07cf685e5c4f74150333d8f00c0926cde",
+          "minOSVersion": "16.0",
+          "localizedDescription": "> **温馨提示**：从 1.0.9 自更新安装卡住的可手动退至桌面，等待安装完成。\n\n- **安装与自更新修复**：修复安装过程中界面卡顿的问题，以及覆盖更新 PPSign 自身时卡死、闪退的情况，自更新会先切到「正在安装」再退回后台\n- **选路提速与预热**：启动、切回前台和切换网络时自动提前准备好直连连接；安装、读应用列表、刷描述文件和开 JIT 共用同一份连接状态，直连可用时直接复用、不再顺手测回环\n- **失败自动回落**：当前网络直连不通时会自动记住并优先改走回环，换网络后自动恢复直连优先；读应用列表和刷描述文件直连失败时也会先尝试回落回环"
+        },
+        {
           "version": "1.0.9",
           "date": "2026-12-26T16:24:42Z",
           "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.9/PPSign-v1.0.9.ipa",
