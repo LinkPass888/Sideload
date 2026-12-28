@@ -316,6 +316,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.8",
+          "date": "2026-12-28T03:30:29Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.8/LiveContainer.ipa",
+          "size": 3589055,
+          "sha256": "12fca3a7b207c3b850a82b9bb99c5f5607a04bdb35c2ae5af66a50e61d75a275",
+          "minOSVersion": "17.5",
+          "localizedDescription": "独立版。- 修复更新或重装应用后图标从 app 页消失、必须重启才恢复的问题\n- 修复更新应用后底部「软件源」红点角标不消除、需手动刷新一次的问题"
+        },
+        {
           "version": "1.0.7",
           "date": "2026-12-27T14:32:22Z",
           "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.7/LiveContainer.ipa",
