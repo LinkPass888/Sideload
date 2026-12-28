@@ -425,6 +425,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.1.0",
+          "date": "2026-12-28T13:24:17Z",
+          "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.1.0/PPSign-v1.1.0.ipa",
+          "size": 23376032,
+          "sha256": "59f194967add657565141836f78031e548f20b7e24509d99fbfdb8bc284217d0",
+          "minOSVersion": "16.0",
+          "localizedDescription": "- **修复登录报错 -29004**：同步 SideInstaller v2.7.3 的序列号方案，新建身份默认带上序列号，大幅减少苹果环境不匹配拒签；已登录账号不受影响，连续被拒时仍会自动回退兼容方式。\n- **已侧载详情页优化**：修复未导入本地记录时图标不显示的问题，统一外层列表的到期配色，并将剩余时间改为显示具体天数和小时。\n- **隐私与稳定性优化**：完善运行日志的账号信息脱敏，调整部分细节。"
+        },
+        {
           "version": "1.0.10",
           "date": "2026-12-27T03:50:58Z",
           "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.0.10/PPSign-v1.0.10.ipa",
