@@ -434,6 +434,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.1.1",
+          "date": "2026-12-29T15:36:31Z",
+          "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.1.1/PPSign-v1.1.1.ipa",
+          "size": 23387639,
+          "sha256": "26d367cee0d530dbb9ee8e8594cd34947aa29ff5d0357e0c563de1510d080768",
+          "minOSVersion": "16.0",
+          "localizedDescription": "- 修复软件源、下载、源内应用等页面滑动或回顶时顶栏抽搐、搜索栏重叠和留白的问题\n- 优化软件源列表与首页图标加载，按显示尺寸解码更省内存\n- 为 Apple ID 侧载的应用增加本地图标缓存，避免删除「已签名」后变成占位图\n- 顶部下载进度展开时新增显示实时下载速度"
+        },
+        {
           "version": "1.1.0",
           "date": "2026-12-28T13:24:17Z",
           "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.1.0/PPSign-v1.1.0.ipa",
