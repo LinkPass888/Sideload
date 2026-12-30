@@ -325,6 +325,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.9",
+          "date": "2026-12-30T02:01:24Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.9/LiveContainer.ipa",
+          "size": 3589055,
+          "sha256": "fc8c847e8dcfd97d67571a38a6e429a4afe07a289f0abd82969ec6245941d9b4",
+          "minOSVersion": "17.5",
+          "localizedDescription": "独立版。- 同步内嵌的 SideStore 至最新 nightly（2026-12-29，修复登录/签名问题）"
+        },
+        {
           "version": "1.0.8",
           "date": "2026-12-28T03:30:29Z",
           "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.8/LiveContainer.ipa",
