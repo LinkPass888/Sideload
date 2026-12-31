@@ -24,6 +24,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.1.0",
+          "date": "2026-12-31T00:19:27Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.1.0/LiveContainer%2BSideStore.ipa",
+          "size": 22469605,
+          "sha256": "d6bed008dcc2fa923f74e0a1ba854108a0415d25bb06eaa27a7afc75809ee463",
+          "minOSVersion": "17.5",
+          "localizedDescription": "+SideStore 整合版。- 首页图标右下角新增状态角标（共享 App、JIT、32 位、已锁定），长按与拖动预览改为原生效果并连同角标显示\n- 优化拖动松手后的图标预览，以及下载/重装进度遮罩的圆角效果\n- 修复 GitHub 仓库来源的应用更新时，进度未覆盖在原图标上的问题"
+        },
+        {
           "version": "1.0.10",
           "date": "2026-12-30T12:16:01Z",
           "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.0.10/LiveContainer%2BSideStore.ipa",
