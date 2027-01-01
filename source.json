@@ -470,6 +470,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.1.2",
+          "date": "2027-01-01T04:32:19Z",
+          "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.1.2/PPSign-v1.1.2.ipa",
+          "size": 23406059,
+          "sha256": "043dde1aceef0cb6fb1844073fa545fd77075d7e5f331e1738a7654dbd4d70d5",
+          "minOSVersion": "16.0",
+          "localizedDescription": "- 优化软件源拉取兼容性，改由系统自动处理压缩格式\n- 软件源加载失败时直接显示具体错误原因（如 HTTP 状态码、网络或解析错误）\n- 增强软件源解析容错：单个应用或字段异常不再导致整个源加载失败，支持相对路径与更多截图、文件大小格式"
+        },
+        {
           "version": "1.1.1",
           "date": "2026-12-29T15:36:31Z",
           "downloadURL": "https://github.com/LinkPass888/PPSign/releases/download/v1.1.1/PPSign-v1.1.1.ipa",
