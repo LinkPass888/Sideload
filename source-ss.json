@@ -24,6 +24,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.1.1",
+          "date": "2027-01-01T02:41:49Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.1.1/LiveContainer%2BSideStore.ipa",
+          "size": 22470086,
+          "sha256": "c8c7c06958af34f6902c58f10f305c23be92d7459589399e46b338f1e40e071b",
+          "minOSVersion": "17.5",
+          "localizedDescription": "+SideStore 整合版。- 应用设置页顶部新增显示 Bundle ID 与版本号\n- 修复部分 HTTP 请求无法发送的问题\n- 修复一处内存权限恢复异常"
+        },
+        {
           "version": "1.1.0",
           "date": "2026-12-31T00:19:27Z",
           "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.1.0/LiveContainer%2BSideStore.ipa",

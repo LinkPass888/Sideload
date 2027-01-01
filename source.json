@@ -325,6 +325,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.1.1",
+          "date": "2027-01-01T02:41:49Z",
+          "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.1.1/LiveContainer.ipa",
+          "size": 3558173,
+          "sha256": "046a5f130f8f76dea94e2e01a862965d91568c29959be5549f4ff0cde0dc063c",
+          "minOSVersion": "17.5",
+          "localizedDescription": "独立版。- 应用设置页顶部新增显示 Bundle ID 与版本号\n- 修复部分 HTTP 请求无法发送的问题\n- 修复一处内存权限恢复异常"
+        },
+        {
           "version": "1.1.0",
           "date": "2026-12-31T00:19:27Z",
           "downloadURL": "https://github.com/LinkPass888/LiveContainer/releases/download/v1.1.0/LiveContainer.ipa",
